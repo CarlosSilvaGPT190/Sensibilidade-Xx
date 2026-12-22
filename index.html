@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sensibilidade X - Ultra Pro</title>
+<style>
+  :root {
+    --bg: #0b0b10;
+    --card: #14141f;
+    --card2: #1b1b2a;
+    --red: #ff2a4b;
+    --orange: #ff6a00;
+    --purple: #9b2cff;
+    --green: #00e676;
+    --amber: #ffb300;
+    --text: #f3f4f8;
+    --muted: #9aa0b4;
+    --border: rgba(255, 42, 75, 0.28);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: radial-gradient(circle at top, #1f0a16 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; padding-bottom: 48px; }
+  .hidden { display: none !important; }
+  .wrap { max-width: 580px; margin: 0 auto; padding: 16px; }
+  .login-box { max-width: 420px; margin: 36px auto; padding: 0 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .brand { text-align: center; margin-bottom: 16px; }
+  .brand h1 {
+    font-size: 26px; font-weight: 900;
+    background: linear-gradient(90deg, var(--red), var(--orange), var(--purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .brand p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  input, select, textarea, button { font-family: inherit; }
+  input, select, textarea {
+    width: 100%; background: #0f0f18; color: var(--text);
+    border: 1px solid #2b2b40; border-radius: 10px;
+    padding: 11px 13px; font-size: 14px; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--red); }
+  .btn {
+    width: 100%; border: none; border-radius: 10px; padding: 12px 16px;
+    font-size: 14px; font-weight: 700; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, var(--red), var(--orange));
+  }
+  .btn-purple { background: linear-gradient(135deg, var(--purple), #5e17eb); }
+  .btn-dark { background: #222234; border: 1px solid #33334d; }
+  .btn-green { background: linear-gradient(135deg, #00c853, #00e676); color: #052010; }
+  .btn-sm { padding: 7px 10px; font-size: 12px; width: auto; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .between { justify-content: space-between; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  label.lbl { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .msg { font-size: 13px; padding: 10px 12px; border-radius: 8px; margin-top: 10px; display: none; }
+  .msg.err { display: block; background: rgba(255,42,75,0.16); color: #ff7a8f; border: 1px solid rgba(255,42,75,0.4); }
+  .msg.ok { display: block; background: rgba(0,230,118,0.14); color: #69f0ae; border: 1px solid rgba(0,230,118,0.35); }
+  .admin-link { text-align: center; margin-top: 14px; }
+  .admin-link button { background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer; text-decoration: underline; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px 14px; margin-bottom: 12px;
+  }
+  .topbar h2 { font-size: 18px; font-weight: 800; }
+  .topbar span { color: var(--red); }
+  .timer-pill {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: rgba(155,44,255,0.18); border: 1px solid rgba(155,44,255,0.45); color: #dfbeff;
+    margin-top: 4px; display: inline-block;
+  }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
+  .tab {
+    background: var(--card); color: var(--muted); border: 1px solid #28283c;
+    border-radius: 10px; padding: 9px 4px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .tab.active { background: linear-gradient(135deg, var(--red), var(--orange)); color: #fff; border-color: transparent; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .chip {
+    background: var(--card2); border: 1px solid #303048; color: var(--text);
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
+  }
+  .stat-row { margin-bottom: 9px; }
+  .stat-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .bar-bg { height: 9px; background: #0e0e16; border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--orange)); }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .meta-box { background: var(--card2); border: 1px solid #2c2c44; border-radius: 10px; padding: 10px; text-align: center; }
+  .meta-box small { color: var(--muted); display: block; font-size: 11px; }
+  .meta-box strong { font-size: 15px; color: #ff9c5a; }
+  .slider-box { background: var(--card2); border: 1px solid #2c2c44; border-radius: 10px; padding: 10px; margin-top: 10px; }
+  .slider-box input[type="range"] { padding: 0; accent-color: var(--orange); background: transparent; border: none; }
+  .risk-box { border-radius: 10px; padding: 10px; font-size: 12px; margin-top: 8px; border: 1px solid #2c2c44; background: var(--card2); }
+  .risk-low { border-color: rgba(0,230,118,0.45); color: #8affc1; }
+  .risk-mid { border-color: rgba(255,179,0,0.5); color: #ffe082; }
+  .risk-high { border-color: rgba(255,42,75,0.5); color: #ff8a9b; }
+  .weapon-box { background: var(--card2); border: 1px solid #2c2c44; border-radius: 10px; padding: 10px; font-size: 12px; }
+  .weapon-box b { color: #ff9c5a; display: block; margin-bottom: 3px; }
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .cmp-table th, .cmp-table td { border-bottom: 1px solid #26263b; padding: 7px 6px; text-align: left; }
+  .cmp-table th { color: var(--muted); }
+  .hist-item { background: var(--card2); border: 1px solid #2c2c44; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12px; }
+  .pro-card { background: var(--card2); border: 1px solid #2d2d46; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .pro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .pro-grid b { color: var(--text); }
+  .toggle-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid #232336; }
+  .toggle-row:last-child { border-bottom: none; }
+  .switch { position: relative; display: inline-block; width: 46px; height: 25px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: #2c2c42; border-radius: 34px; }
+  .slider:before { content: ""; position: absolute; height: 19px; width: 19px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+  .switch input:checked + .slider { background: linear-gradient(90deg, var(--red), var(--orange)); }
+  .switch input:checked + .slider:before { transform: translateX(21px); }
+  .swipe-pad {
+    height: 210px; border-radius: 14px; background: radial-gradient(circle, #241022, #10101a);
+    border: 2px dashed var(--purple); display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 16px; color: var(--muted); touch-action: none; user-select: none; margin: 12px 0;
+  }
+  .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px; background: var(--card2); border-radius: 10px; margin-bottom: 8px; border: 1px solid #2b2b42; }
+  .check-item input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--red); }
+  .key-item { background: var(--card2); border: 1px solid #2b2b42; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12px; }
+  .key-code { font-family: monospace; font-size: 14px; font-weight: 700; color: #ff9c5a; }
+</style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0b0b10">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./service-worker.js").catch(function() {});
+  });
+}
+</script>
+</head>
+<body>
+
+<div id="loginScreen" class="login-box">
+  <div class="card">
+    <div class="brand">
+      <h1>SENSIBILIDADE X</h1>
+      <p>Acesso por Key &bull; Free Fire</p>
+    </div>
+    <input type="text" id="keyInput" placeholder="Key de acesso">
+    <button type="button" id="btnLogin" class="btn" style="margin-top:10px;">Entrar</button>
+    <div id="loginMsg" class="msg"></div>
+    <div class="admin-link">
+      <button type="button" id="btnOpenAdmin">Painel Administrativo</button>
+    </div>
+  </div>
+</div>
+
+<div id="adminScreen" class="login-box hidden">
+  <div class="card">
+    <div class="row between" style="margin-bottom:12px;">
+      <h3>Painel Administrativo</h3>
+      <button type="button" id="btnCloseAdmin" class="btn btn-dark btn-sm">Voltar</button>
+    </div>
+
+    <div id="adminAuthBox">
+      <input type="password" id="adminPassInput" placeholder="Senha administrativa">
+      <button type="button" id="btnAuthAdmin" class="btn btn-purple" style="margin-top:10px;">Entrar no Painel</button>
+      <button type="button" id="btnResetAdminPass" class="btn btn-dark" style="margin-top:8px;">Redefinir senha padrão</button>
+      <div id="adminAuthMsg" class="msg"></div>
+    </div>
+
+    <div id="adminPanelBox" class="hidden">
+      <label class="lbl">Nova senha administrativa</label>
+      <div class="row" style="margin-bottom:12px;">
+        <input type="password" id="newAdminPassInput" placeholder="Alterar senha" style="flex:1;">
+        <button type="button" id="btnSaveAdminPass" class="btn btn-purple btn-sm">Salvar</button>
+      </div>
+      <div id="adminPassMsg" class="msg"></div>
+
+      <label class="lbl">Duração da Key</label>
+      <select id="keyDuration">
+        <option value="60000">1 Minuto</option>
+        <option value="3600000">1 Hora</option>
+        <option value="18000000">5 Horas</option>
+        <option value="54000000">15 Horas</option>
+        <option value="86400000">1 Dia</option>
+        <option value="432000000">5 Dias</option>
+        <option value="1296000000">15 Dias</option>
+        <option value="2592000000" selected>30 Dias</option>
+        <option value="7776000000">90 Dias</option>
+        <option value="10368000000">120 Dias</option>
+        <option value="0">Permanente</option>
+      </select>
+      <input type="text" id="keyNote" placeholder="Usuário / Observação" style="margin-top:8px;">
+      <button type="button" id="btnGenKey" class="btn" style="margin-top:10px;">Gerar Key</button>
+      <div id="genKeyMsg" class="msg"></div>
+
+      <div class="grid2" style="margin-top:10px;">
+        <input type="text" id="keySearch" placeholder="Buscar key ou nota">
+        <select id="keyFilter">
+          <option value="all">Todas</option>
+          <option value="active">Ativas</option>
+          <option value="revoked">Revogadas</option>
+          <option value="expired">Expiradas</option>
+        </select>
+      </div>
+      <div id="keysList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="appScreen" class="wrap hidden">
+  <div class="topbar">
+    <div>
+      <h2>SENSIBILIDADE <span>X</span></h2>
+      <div id="activeTimer" class="timer-pill">Ativo</div>
+    </div>
+    <button type="button" id="btnLogout" class="btn btn-dark btn-sm">Sair</button>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab active" data-tab="gen">Gerador</button>
+    <button type="button" class="tab" data-tab="pro">Famosos</button>
+    <button type="button" class="tab" data-tab="opt">Otimizar</button>
+    <button type="button" class="tab" data-tab="test">Teste</button>
+    <button type="button" class="tab" data-tab="tut">Tutorial</button>
+  </div>
+
+  <div id="tab-gen" class="tab-pane">
+    <div class="card">
+      <h3 style="margin-bottom:8px;">Gerador Ultra Pro por Hardware &amp; HUD</h3>
+      <input type="text" id="phoneInput" placeholder="Modelo do celular (ex: Redmi Note 12, iPhone 11)">
+      <div class="chips">
+        <span class="chip" data-phone="Redmi Note 12">Redmi Note 12</span>
+        <span class="chip" data-phone="Samsung A14">Samsung A14</span>
+        <span class="chip" data-phone="iPhone 11">iPhone 11</span>
+        <span class="chip" data-phone="Moto G52">Moto G52</span>
+        <span class="chip" data-phone="Poco X5">Poco X5</span>
+      </div>
+      <div class="grid3" style="margin-bottom:8px;">
+        <div>
+          <label class="lbl">Tela (Hz)</label>
+          <select id="hzSelect">
+            <option value="60">60Hz</option>
+            <option value="90" selected>90Hz</option>
+            <option value="120">120Hz</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">RAM</label>
+          <select id="ramSelect">
+            <option value="4">4 GB</option>
+            <option value="6">6 GB</option>
+            <option value="8" selected>8 GB</option>
+            <option value="12">12 GB+</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Painel</label>
+          <select id="panelSelect">
+            <option value="lcd">LCD / IPS</option>
+            <option value="oled" selected>AMOLED / OLED</option>
+            <option value="ltpo">LTPO</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid3" style="margin-bottom:10px;">
+        <div>
+          <label class="lbl">Pegada</label>
+          <select id="gripSelect">
+            <option value="2">2 Dedos</option>
+            <option value="3" selected>3 Dedos</option>
+            <option value="4">4 Dedos / HUD</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Estilo</label>
+          <select id="styleSelect">
+            <option value="rush">Rushador</option>
+            <option value="capa" selected>Capa Rápido</option>
+            <option value="bal">Balanceado</option>
+            <option value="prec">Precisão</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Puxada</label>
+          <select id="pullSelect">
+            <option value="curta">Curta</option>
+            <option value="media" selected>Média</option>
+            <option value="longa">Longa</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" id="btnGenSensi" class="btn" style="flex:1;">Gerar Sensi</button>
+        <button type="button" id="btnGenVar" class="btn btn-purple" style="flex:1;">Variação</button>
+      </div>
+    </div>
+
+    <div id="sensiResult" class="card hidden">
+      <div class="row between" style="margin-bottom:10px;">
+        <div>
+          <h3 id="resTitle">Sensibilidade</h3>
+          <small id="resSub" style="color:var(--muted);"></small>
+        </div>
+        <div class="row">
+          <button type="button" id="btnSaveFav" class="btn btn-dark btn-sm">Salvar</button>
+          <button type="button" id="btnCopySensi" class="btn btn-green btn-sm">Copiar</button>
+        </div>
+      </div>
+      <div id="statBars"></div>
+
+      <div class="slider-box">
+        <div class="row between">
+          <label class="lbl" style="margin:0;">Sintonia fina global</label>
+          <strong id="tuneLabel" style="font-size:12px;color:#ff9c5a;">0</strong>
+        </div>
+        <input type="range" id="tuneSlider" min="-15" max="15" value="0" style="margin-top:6px;">
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box"><small>DPI Segura / Agressiva</small><strong id="resDpi">-</strong></div>
+        <div class="meta-box"><small>Botão Ideal</small><strong id="resBtn">-</strong></div>
+        <div class="meta-box"><small>Estabilidade</small><strong id="resStab">-</strong></div>
+        <div class="meta-box"><small>Agilidade</small><strong id="resAgil">-</strong></div>
+      </div>
+      <div id="riskBox" class="risk-box risk-low">-</div>
+
+      <div class="grid2" style="margin-top:10px;">
+        <div class="weapon-box"><b>X1 / Treino</b><span id="modeX1">-</span></div>
+        <div class="weapon-box"><b>Ranqueada</b><span id="modeRank">-</span></div>
+        <div class="weapon-box"><b>CS / Rush</b><span id="modeCs">-</span></div>
+        <div class="weapon-box"><b>Mapa Aberto</b><span id="modeOpen">-</span></div>
+      </div>
+
+      <div class="grid2" style="margin-top:8px;">
+        <div class="weapon-box"><b>SMG / Rush</b><span id="tipSmg">-</span></div>
+        <div class="weapon-box"><b>AR / Longa</b><span id="tipAr">-</span></div>
+        <div class="weapon-box"><b>Shotgun</b><span id="tipShot">-</span></div>
+        <div class="weapon-box"><b>Sniper</b><span id="tipSniper">-</span></div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <div class="row between">
+          <label class="lbl" style="margin:0;">Comparar com Famoso</label>
+          <select id="cmpProSelect" style="width:auto;padding:6px 10px;font-size:12px;"></select>
+        </div>
+        <table class="cmp-table">
+          <thead><tr><th>Campo</th><th>Gerada</th><th>Famoso</th></tr></thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label class="lbl">Exportar / Importar JSON</label>
+        <textarea id="jsonBox" rows="2" placeholder="JSON da sensi"></textarea>
+        <div class="row" style="margin-top:6px;">
+          <button type="button" id="btnExportJson" class="btn btn-dark btn-sm">Exportar</button>
+          <button type="button" id="btnImportJson" class="btn btn-purple btn-sm">Importar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row between">
+        <h3>Histórico &amp; Salvos</h3>
+        <button type="button" id="btnClearHist" class="btn btn-dark btn-sm">Limpar</button>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <div id="tab-pro" class="tab-pane hidden">
+    <div class="card">
+      <h3 style="margin-bottom:8px;">Famosos (10 Presets)</h3>
+      <input type="text" id="proSearch" placeholder="Buscar jogador (ex: Nobru, White444)" style="margin-bottom:10px;">
+      <div id="proList"></div>
+    </div>
+  </div>
+
+  <div id="tab-opt" class="tab-pane hidden">
+    <div class="card">
+      <h3 style="margin-bottom:4px;">Otimização</h3>
+      <div id="optMeter" style="font-size:26px;font-weight:900;color:var(--green);text-align:center;margin:8px 0;">0%</div>
+      <div id="togglesList"></div>
+    </div>
+  </div>
+
+  <div id="tab-test" class="tab-pane hidden">
+    <div class="card">
+      <h3>Teste de Puxada</h3>
+      <div id="swipePad" class="swipe-pad">Puxe para cima aqui</div>
+      <div class="meta-grid">
+        <div class="meta-box"><small>Velocidade</small><strong id="spdVal">0 px/s</strong></div>
+        <div class="meta-box"><small>Tempo</small><strong id="timeVal">0 ms</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-tut" class="tab-pane hidden">
+    <div class="card"><h3 style="margin-bottom:10px;">Tutorial Celular</h3><div id="tutList"></div></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var STORAGE_KEYS = "sensx_keys_v1";
+  var STORAGE_SESSION = "sensx_session_v1";
+  var STORAGE_ADMIN_PASS = "sensx_admin_pass_v1";
+  var STORAGE_HIST = "sensx_hist_v1";
+  var MASTER = "mestre";
+  var baseSensi = null;
+  var lastSensi = null;
+  var timerId = null;
+
+  var memStore = {};
+  function storeGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return memStore[key] || null; }
+  }
+  function storeSet(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (e) { memStore[key] = val; }
+  }
+  function storeRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { delete memStore[key]; }
+  }
+
+  var pros = [
+    { name: "Nobru", geral: 192, red: 188, m2x: 175, m4x: 162, awm: 98, olh: 110, dpi: 720, btn: "52%" },
+    { name: "Bak", geral: 185, red: 180, m2x: 168, m4x: 155, awm: 95, olh: 100, dpi: 800, btn: "48%" },
+    { name: "Two9", geral: 196, red: 192, m2x: 180, m4x: 168, awm: 105, olh: 120, dpi: 760, btn: "46%" },
+    { name: "Cerol", geral: 182, red: 178, m2x: 165, m4x: 152, awm: 92, olh: 105, dpi: 680, btn: "54%" },
+    { name: "BlackN444", geral: 198, red: 195, m2x: 185, m4x: 172, awm: 110, olh: 130, dpi: 850, btn: "45%" },
+    { name: "White444", geral: 200, red: 196, m2x: 184, m4x: 170, awm: 108, olh: 125, dpi: 820, btn: "44%" },
+    { name: "Freitas", geral: 194, red: 189, m2x: 176, m4x: 164, awm: 100, olh: 112, dpi: 740, btn: "50%" },
+    { name: "Dantes", geral: 180, red: 175, m2x: 164, m4x: 158, awm: 96, olh: 98, dpi: 640, btn: "55%" },
+    { name: "Phzin", geral: 195, red: 190, m2x: 179, m4x: 166, awm: 102, olh: 115, dpi: 700, btn: "47%" },
+    { name: "Marechal", geral: 188, red: 184, m2x: 172, m4x: 160, awm: 94, olh: 108, dpi: 660, btn: "51%" }
+  ];
+
+  var opts = [
+    "Calibração de Toque",
+    "Estabilizador de Mira",
+    "Modo Desempenho (FPS)",
+    "Puxada Suave X",
+    "Anti-Delay de Botão"
+  ];
+
+  var tuts = [
+    "Menor Largura (DPI): 60Hz (410–480), 90Hz (500–580), 120Hz (600–720).",
+    "Escalas de Animação em 0.5x ou Desligadas nas Opções do Desenvolvedor.",
+    "Velocidade do Ponteiro no máximo nas configurações do sistema.",
+    "iOS: Controle Assistivo e Cursor Deslizante Refinado em Acessibilidade.",
+    "HUD: Botão de atirar entre 44% e 54%."
+  ];
+
+  function getAdminPass() {
+    return (storeGet(STORAGE_ADMIN_PASS) || "Mestre").trim().toLowerCase();
+  }
+  function getKeys() {
+    try { return JSON.parse(storeGet(STORAGE_KEYS) || "[]"); } catch (e) { return []; }
+  }
+  function saveKeys(list) { storeSet(STORAGE_KEYS, JSON.stringify(list)); }
+  function getHist() {
+    try { return JSON.parse(storeGet(STORAGE_HIST) || "[]"); } catch (e) { return []; }
+  }
+  function saveHist(list) { storeSet(STORAGE_HIST, JSON.stringify(list)); }
+
+  function showMsg(id, text, type) {
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.className = "msg " + type;
+  }
+  function randPart() {
+    var c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", out = "";
+    for (var i = 0; i < 4; i++) out += c.charAt(Math.floor(Math.random() * c.length));
+    return out;
+  }
+  function fmtRem(ms) {
+    if (ms <= 0) return "Expirada";
+    var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    if (d > 0) return d + "d " + h + "h";
+    if (h > 0) return h + "h " + m + "m";
+    return m + "m " + sec + "s";
+  }
+
+  function startSession(code, exp) {
+    storeSet(STORAGE_SESSION, JSON.stringify({ code: code, expiresAt: exp }));
+    document.getElementById("loginScreen").classList.add("hidden");
+    document.getElementById("adminScreen").classList.add("hidden");
+    document.getElementById("appScreen").classList.remove("hidden");
+    if (timerId) clearInterval(timerId);
+    function tick() {
+      var pill = document.getElementById("activeTimer");
+      if (exp === 0) { pill.textContent = "Acesso: Permanente"; return; }
+      var rem = exp - Date.now();
+      if (rem <= 0) { logout(); return; }
+      pill.textContent = "Expira em: " + fmtRem(rem);
+    }
+    tick();
+    timerId = setInterval(tick, 1000);
+  }
+
+  function loginWithKey() {
+    var k = document.getElementById("keyInput").value.trim().toLowerCase();
+    if (!k) { showMsg("loginMsg", "Informe a key.", "err"); return; }
+    if (k === MASTER) { startSession("Mestre", 0); return; }
+    var list = getKeys(), found = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].code.toLowerCase() === k) { found = list[i]; break; }
+    }
+    if (!found || found.revoked) { showMsg("loginMsg", "Key inválida ou revogada.", "err"); return; }
+    if (found.expiresAt !== 0 && Date.now() >= found.expiresAt) { showMsg("loginMsg", "Key expirada.", "err"); return; }
+    startSession(found.code, found.expiresAt);
+  }
+
+  function logout() {
+    if (timerId) clearInterval(timerId);
+    storeRemove(STORAGE_SESSION);
+    document.getElementById("appScreen").classList.add("hidden");
+    document.getElementById("loginScreen").classList.remove("hidden");
+  }
+
+  function openAdmin() {
+    document.getElementById("loginScreen").classList.add("hidden");
+    document.getElementById("adminScreen").classList.remove("hidden");
+    document.getElementById("adminAuthBox").classList.remove("hidden");
+    document.getElementById("adminPanelBox").classList.add("hidden");
+  }
+  function closeAdmin() {
+    document.getElementById("adminScreen").classList.add("hidden");
+    document.getElementById("loginScreen").classList.remove("hidden");
+  }
+  function authAdmin() {
+    var p = document.getElementById("adminPassInput").value.trim().toLowerCase();
+    if (p === getAdminPass() || p === MASTER) {
+      document.getElementById("adminAuthBox").classList.add("hidden");
+      document.getElementById("adminPanelBox").classList.remove("hidden");
+      renderKeys();
+    } else {
+      showMsg("adminAuthMsg", "Senha incorreta.", "err");
+    }
+  }
+  function resetAdminPass() {
+    storeRemove(STORAGE_ADMIN_PASS);
+    document.getElementById("adminPassInput").value = "";
+    showMsg("adminAuthMsg", "Senha padrão redefinida.", "ok");
+  }
+
+  function generateNewKey() {
+    var dur = parseInt(document.getElementById("keyDuration").value, 10);
+    var note = document.getElementById("keyNote").value.trim() || "Sem observação";
+    var code = "SENSX-" + randPart() + "-" + randPart() + "-" + randPart();
+    var list = getKeys();
+    list.unshift({ code: code, expiresAt: dur === 0 ? 0 : Date.now() + dur, revoked: false, note: note });
+    saveKeys(list);
+    document.getElementById("keyNote").value = "";
+    showMsg("genKeyMsg", "Gerada: " + code, "ok");
+    renderKeys();
+  }
+
+  function renderKeys() {
+    var box = document.getElementById("keysList");
+    var q = (document.getElementById("keySearch").value || "").trim().toLowerCase();
+    var filter = document.getElementById("keyFilter").value;
+    var list = getKeys();
+    box.innerHTML = "";
+    list.forEach(function(k, idx) {
+      var expired = k.expiresAt !== 0 && Date.now() >= k.expiresAt;
+      var state = k.revoked ? "revoked" : (expired ? "expired" : "active");
+      if (filter !== "all" && state !== filter) return;
+      if (q && k.code.toLowerCase().indexOf(q) === -1 && k.note.toLowerCase().indexOf(q) === -1) return;
+
+      var item = document.createElement("div");
+      item.className = "key-item";
+      var status = k.revoked ? "Revogada" : (expired ? "Expirada" : (k.expiresAt === 0 ? "Permanente" : "Ativa (" + fmtRem(k.expiresAt - Date.now()) + ")"));
+      item.innerHTML = '<div class="row between"><span class="key-code">' + k.code + '</span><span style="color:var(--muted);">' + status + '</span></div>' +
+                       '<div style="color:var(--muted);margin-top:4px;">' + k.note + '</div>';
+      var btns = document.createElement("div");
+      btns.className = "row";
+      btns.style.marginTop = "6px";
+      var cp = document.createElement("button");
+      cp.type = "button";
+      cp.className = "btn btn-green btn-sm";
+      cp.textContent = "Copiar";
+      cp.addEventListener("click", function() {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k.code).catch(function() {});
+      });
+      var rev = document.createElement("button");
+      rev.type = "button";
+      rev.className = "btn btn-purple btn-sm";
+      rev.textContent = k.revoked ? "Reativar" : "Revogar";
+      rev.addEventListener("click", function() { var l = getKeys(); l[idx].revoked = !l[idx].revoked; saveKeys(l); renderKeys(); });
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn btn-dark btn-sm";
+      del.textContent = "Excluir";
+      del.addEventListener("click", function() { var l = getKeys(); l.splice(idx, 1); saveKeys(l); renderKeys(); });
+      btns.appendChild(cp); btns.appendChild(rev); btns.appendChild(del);
+      item.appendChild(btns);
+      box.appendChild(item);
+    });
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll(".tab-pane").forEach(function(p) { p.classList.add("hidden"); });
+    document.getElementById("tab-" + name).classList.remove("hidden");
+    document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
+    btn.classList.add("active");
+  }
+
+  function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function renderCompare(obj) {
+    var idx = parseInt(document.getElementById("cmpProSelect").value, 10) || 0;
+    var pro = pros[idx] || pros[0];
+    var rows = [
+      ["Geral", obj.geral, pro.geral],
+      ["Red", obj.red, pro.red],
+      ["2x", obj.m2x, pro.m2x],
+      ["4x", obj.m4x, pro.m4x],
+      ["AWM", obj.awm, pro.awm],
+      ["DPI", obj.dpi, pro.dpi]
+    ];
+    var tb = document.getElementById("cmpBody");
+    tb.innerHTML = "";
+    rows.forEach(function(r) {
+      tb.innerHTML += "<tr><td>" + r[0] + "</td><td><b>" + r[1] + "</b></td><td>" + r[2] + "</td></tr>";
+    });
+  }
+
+  function applyTune() {
+    if (!baseSensi) return;
+    var t = parseInt(document.getElementById("tuneSlider").value, 10) || 0;
+    document.getElementById("tuneLabel").textContent = (t > 0 ? "+" : "") + t;
+    var obj = Object.assign({}, baseSensi, {
+      geral: clamp(baseSensi.geral + t, 100, 200),
+      red: clamp(baseSensi.red + t, 100, 200),
+      m2x: clamp(baseSensi.m2x + t, 80, 200),
+      m4x: clamp(baseSensi.m4x + t, 80, 200),
+      awm: clamp(baseSensi.awm + t, 50, 200),
+      olh: clamp(baseSensi.olh + t, 50, 200)
+    });
+    renderSensiObject(obj, false);
+  }
+
+  function renderSensiObject(obj, resetSlider) {
+    lastSensi = obj;
+    if (resetSlider) {
+      baseSensi = Object.assign({}, obj);
+      document.getElementById("tuneSlider").value = 0;
+      document.getElementById("tuneLabel").textContent = "0";
+    }
+    document.getElementById("sensiResult").classList.remove("hidden");
+    document.getElementById("resTitle").textContent = "Sensi: " + obj.phone;
+    document.getElementById("resSub").textContent = obj.hz + "Hz • " + obj.ram + "GB • " + obj.panelLabel + " • " + obj.grip + " Dedos • " + obj.styleLabel;
+    document.getElementById("resDpi").textContent = obj.dpiSafe + " / " + obj.dpiAgg;
+    document.getElementById("resBtn").textContent = obj.btn;
+    document.getElementById("resStab").textContent = obj.stab + "%";
+    document.getElementById("resAgil").textContent = obj.agil + "%";
+
+    var riskBox = document.getElementById("riskBox");
+    if (obj.dpiAgg > 780 || obj.ram <= 4) {
+      riskBox.className = "risk-box risk-high";
+      riskBox.textContent = "Alerta: DPI agressiva ou RAM baixa — monitore aquecimento e quedas de FPS.";
+    } else if (obj.dpiAgg > 640) {
+      riskBox.className = "risk-box risk-mid";
+      riskBox.textContent = "Atenção: Faixa intermediária — ajuste 10–15 DPI se houver tremor na mira.";
+    } else {
+      riskBox.className = "risk-box risk-low";
+      riskBox.textContent = "Seguro: Faixa estável para sessões longas sem superaquecimento.";
+    }
+
+    document.getElementById("modeX1").textContent = "Geral " + clamp(obj.geral + 4, 100, 200) + " • Red " + clamp(obj.red + 3, 100, 200);
+    document.getElementById("modeRank").textContent = "Geral " + obj.geral + " • 4x " + clamp(obj.m4x - 4, 80, 200);
+    document.getElementById("modeCs").textContent = "Red " + clamp(obj.red + 5, 100, 200) + " • 2x " + clamp(obj.m2x + 4, 80, 200);
+    document.getElementById("modeOpen").textContent = "AWM " + obj.awm + " • Olh " + obj.olh;
+
+    document.getElementById("tipSmg").textContent = "Arraste curto e seco com Red " + obj.red;
+    document.getElementById("tipAr").textContent = "Rajada controlada em 2x " + obj.m2x;
+    document.getElementById("tipShot").textContent = "Mira no peito antes de subir até Geral " + obj.geral;
+    document.getElementById("tipSniper").textContent = "AWM " + obj.awm + " + troca rápida";
+
+    var rows = [
+      ["Geral", obj.geral],
+      ["Ponto Vermelho", obj.red],
+      ["Mira 2x", obj.m2x],
+      ["Mira 4x", obj.m4x],
+      ["Mira AWM", obj.awm],
+      ["Olhadinha", obj.olh]
+    ];
+    var bars = document.getElementById("statBars");
+    bars.innerHTML = "";
+    rows.forEach(function(r) {
+      bars.innerHTML += '<div class="stat-row"><div class="stat-head"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>' +
+                        '<div class="bar-bg"><div class="bar-fill" style="width:' + Math.round((r[1] / 200) * 100) + '%;"></div></div></div>';
+    });
+    document.getElementById("jsonBox").value = JSON.stringify(obj);
+    renderCompare(obj);
+  }
+
+  function generateSensi(isVar) {
+    var phone = document.getElementById("phoneInput").value.trim() || "Celular Padrão";
+    var hz = parseInt(document.getElementById("hzSelect").value, 10);
+    var ram = parseInt(document.getElementById("ramSelect").value, 10);
+    var panel = document.getElementById("panelSelect").value;
+    var grip = parseInt(document.getElementById("gripSelect").value, 10);
+    var styleVal = document.getElementById("styleSelect").value;
+    var pullVal = document.getElementById("pullSelect").value;
+
+    var panelMap = { lcd: "LCD", oled: "OLED", ltpo: "LTPO" };
+    var styleMap = {
+      rush: { label: "Rushador", delta: 6, stab: 84, agil: 95 },
+      capa: { label: "Capa Rápido", delta: 9, stab: 86, agil: 97 },
+      bal: { label: "Balanceado", delta: 0, stab: 93, agil: 88 },
+      prec: { label: "Precisão", delta: -6, stab: 96, agil: 83 }
+    };
+    var st = styleMap[styleVal] || styleMap.capa;
+    var varDelta = isVar ? rnd(-6, 5) : 0;
+    var hzBoost = hz === 120 ? 5 : (hz === 90 ? 2 : -2);
+    var gripBoost = grip === 4 ? 3 : (grip === 3 ? 1 : 0);
+    var baseDpi = hz === 120 ? 660 : (hz === 90 ? 560 : 440);
+    var dpiSafe = clamp(baseDpi + (ram >= 8 ? 40 : -30) + rnd(-25, 25), 360, 820);
+    var dpiAgg = clamp(dpiSafe + 110 + (panel === "lcd" ? 35 : 0) + varDelta * 6, 420, 960);
+
+    var obj = {
+      phone: phone,
+      hz: hz,
+      ram: ram,
+      panelLabel: panelMap[panel] || "OLED",
+      grip: grip,
+      styleLabel: st.label,
+      geral: clamp(rnd(176, 196) + st.delta + hzBoost + gripBoost + varDelta, 140, 200),
+      red: clamp(rnd(172, 194) + st.delta + hzBoost + varDelta, 140, 200),
+      m2x: clamp(rnd(160, 184) + st.delta + varDelta, 120, 200),
+      m4x: clamp(rnd(146, 174) + st.delta + varDelta, 110, 200),
+      awm: clamp(rnd(88, 118) + varDelta, 60, 200),
+      olh: clamp(rnd(98, 136) + varDelta, 60, 200),
+      dpi: dpiAgg,
+      dpiSafe: dpiSafe,
+      dpiAgg: dpiAgg,
+      btn: clamp((pullVal === "curta" ? 45 : pullVal === "longa" ? 54 : 49) + (grip === 4 ? -2 : 0) + rnd(-2, 2), 40, 62) + "%",
+      stab: clamp(st.stab + (ram >= 8 ? 3 : -4) + rnd(-3, 3), 70, 99),
+      agil: clamp(st.agil + gripBoost + rnd(-3, 3), 70, 99)
+    };
+    renderSensiObject(obj, true);
+    var hist = getHist();
+    hist.unshift(obj);
+    saveHist(hist.slice(0, 6));
+    renderHistory();
+  }
+
+  function renderHistory() {
+    var box = document.getElementById("historyList");
+    var hist = getHist();
+    box.innerHTML = "";
+    if (!hist.length) {
+      box.innerHTML = '<p style="font-size:12px;color:var(--muted);margin-top:8px;">Nenhuma sensi salva ainda.</p>';
+      return;
+    }
+    hist.forEach(function(item, idx) {
+      var div = document.createElement("div");
+      div.className = "hist-item";
+      div.innerHTML = '<div class="row between"><strong>' + item.phone + ' (' + item.hz + 'Hz)</strong>' +
+                      '<button type="button" class="btn btn-purple btn-sm">Aplicar</button></div>' +
+                      '<div style="color:var(--muted);margin-top:4px;">Geral ' + item.geral + ' • Red ' + item.red + ' • DPI ' + (item.dpiAgg || item.dpi) + ' • Botão ' + item.btn + '</div>';
+      div.querySelector("button").addEventListener("click", function() { renderSensiObject(hist[idx], true); });
+      box.appendChild(div);
+    });
+  }
+
+  function renderPros() {
+    var proBox = document.getElementById("proList");
+    var q = (document.getElementById("proSearch").value || "").trim().toLowerCase();
+    proBox.innerHTML = "";
+    pros.forEach(function(p) {
+      if (q && p.name.toLowerCase().indexOf(q) === -1) return;
+      proBox.innerHTML += '<div class="pro-card"><strong>' + p.name + '</strong><div class="pro-grid">' +
+        '<div>Geral: <b>' + p.geral + '</b></div><div>Red: <b>' + p.red + '</b></div><div>2x: <b>' + p.m2x + '</b></div>' +
+        '<div>4x: <b>' + p.m4x + '</b></div><div>AWM: <b>' + p.awm + '</b></div><div>Olh: <b>' + p.olh + '</b></div>' +
+        '<div>DPI: <b>' + p.dpi + '</b></div><div>Botão: <b>' + p.btn + '</b></div></div></div>';
+    });
+  }
+
+  var cmpSel = document.getElementById("cmpProSelect");
+  pros.forEach(function(p, i) {
+    var opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = p.name;
+    cmpSel.appendChild(opt);
+  });
+  cmpSel.addEventListener("change", function() { if (lastSensi) renderCompare(lastSensi); });
+  document.getElementById("tuneSlider").addEventListener("input", applyTune);
+
+  function copyCurrentSensi() {
+    if (!lastSensi) return;
+    var t = "Sensibilidade X - " + lastSensi.phone + " (" + lastSensi.hz + "Hz)
+" +
+            "Geral: " + lastSensi.geral + " | Red: " + lastSensi.red + " | 2x: " + lastSensi.m2x +
+            " | 4x: " + lastSensi.m4x + " | AWM: " + lastSensi.awm + " | Olhadinha: " + lastSensi.olh +
+            "
+DPI: " + lastSensi.dpiSafe + "/" + lastSensi.dpiAgg + " | Botão: " + lastSensi.btn;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function() {});
+    alert("Copiado!");
+  }
+
+  document.getElementById("btnLogin").addEventListener("click", loginWithKey);
+  document.getElementById("btnOpenAdmin").addEventListener("click", openAdmin);
+  document.getElementById("btnCloseAdmin").addEventListener("click", closeAdmin);
+  document.getElementById("btnAuthAdmin").addEventListener("click", authAdmin);
+  document.getElementById("btnResetAdminPass").addEventListener("click", resetAdminPass);
+  document.getElementById("btnSaveAdminPass").addEventListener("click", function() {
+    var np = document.getElementById("newAdminPassInput").value.trim();
+    if (!np) { showMsg("adminPassMsg", "Digite uma senha.", "err"); return; }
+    storeSet(STORAGE_ADMIN_PASS, np);
+    document.getElementById("newAdminPassInput").value = "";
+    showMsg("adminPassMsg", "Senha atualizada.", "ok");
+  });
+  document.getElementById("btnGenKey").addEventListener("click", generateNewKey);
+  document.getElementById("keySearch").addEventListener("input", renderKeys);
+  document.getElementById("keyFilter").addEventListener("change", renderKeys);
+  document.getElementById("proSearch").addEventListener("input", renderPros);
+  document.getElementById("btnLogout").addEventListener("click", logout);
+  document.getElementById("btnGenSensi").addEventListener("click", function() { generateSensi(false); });
+  document.getElementById("btnGenVar").addEventListener("click", function() { generateSensi(true); });
+  document.getElementById("btnCopySensi").addEventListener("click", copyCurrentSensi);
+  document.getElementById("btnSaveFav").addEventListener("click", function() {
+    if (!lastSensi) return;
+    var hist = getHist();
+    hist.unshift(lastSensi);
+    saveHist(hist.slice(0, 6));
+    renderHistory();
+    alert("Salvo no histórico!");
+  });
+  document.getElementById("btnClearHist").addEventListener("click", function() {
+    storeRemove(STORAGE_HIST);
+    renderHistory();
+  });
+  document.getElementById("btnExportJson").addEventListener("click", function() {
+    if (!lastSensi) return;
+    var txt = JSON.stringify(lastSensi, null, 2);
+    document.getElementById("jsonBox").value = txt;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function() {});
+  });
+  document.getElementById("btnImportJson").addEventListener("click", function() {
+    try {
+      var obj = JSON.parse(document.getElementById("jsonBox").value);
+      if (!obj || typeof obj.geral !== "number") return;
+      renderSensiObject(obj, true);
+    } catch (e) {
+      alert("JSON inválido.");
+    }
+  });
+
+  document.querySelectorAll(".chip").forEach(function(ch) {
+    ch.addEventListener("click", function() {
+      document.getElementById("phoneInput").value = ch.getAttribute("data-phone");
+    });
+  });
+
+  document.querySelectorAll(".tab").forEach(function(btn) {
+    btn.addEventListener("click", function() { switchTab(btn.getAttribute("data-tab"), btn); });
+  });
+
+  renderPros();
+
+  var optBox = document.getElementById("togglesList");
+  opts.forEach(function(o) {
+    var row = document.createElement("div");
+    row.className = "toggle-row";
+    row.innerHTML = '<span>' + o + '</span>';
+    var sw = document.createElement("label");
+    sw.className = "switch";
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.addEventListener("change", function() {
+      var all = document.querySelectorAll("#togglesList input"), on = 0;
+      all.forEach(function(x) { if (x.checked) on++; });
+      document.getElementById("optMeter").textContent = Math.round((on / all.length) * 100) + "%";
+    });
+    sw.appendChild(cb);
+    sw.appendChild(document.createElement("span")).className = "slider";
+    row.appendChild(sw);
+    optBox.appendChild(row);
+  });
+
+  var tutBox = document.getElementById("tutList");
+  tuts.forEach(function(t) {
+    tutBox.innerHTML += '<label class="check-item"><input type="checkbox"><span>' + t + '</span></label>';
+  });
+
+  var pad = document.getElementById("swipePad"), sy = 0, st = 0, act = false;
+  function down(y) { sy = y; st = Date.now(); act = true; }
+  function up(y) {
+    if (!act) return; act = false;
+    var dy = sy - y, dt = Math.max(1, Date.now() - st);
+    if (dy < 15) return;
+    document.getElementById("spdVal").textContent = Math.round((dy / dt) * 1000) + " px/s";
+    document.getElementById("timeVal").textContent = dt + " ms";
+  }
+  pad.addEventListener("touchstart", function(e) { down(e.touches[0].clientY); });
+  pad.addEventListener("touchend", function(e) { up(e.changedTouches[0].clientY); });
+  pad.addEventListener("mousedown", function(e) { down(e.clientY); });
+  pad.addEventListener("mouseup", function(e) { up(e.clientY); });
+
+  renderHistory();
+
+  try {
+    var s = JSON.parse(storeGet(STORAGE_SESSION) || "null");
+    if (s && (s.expiresAt === 0 || Date.now() < s.expiresAt)) startSession(s.code, s.expiresAt);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
